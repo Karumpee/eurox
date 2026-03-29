@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eurox Executive Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=3">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo">
+                    <span class="logo-eurox">EUROX</span>
+                </div>
+                <p class="slogan">"เพื่อนแท้งานช่าง"</p>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-target="overview"><i class="fas fa-chart-pie"></i> ภาพรวม (Overview)</a>
+                <a href="#" class="nav-item" data-target="sales"><i class="fas fa-chart-line"></i> ยอดขาย (Sales)</a>
+                <a href="#" class="nav-item" data-target="inventory"><i class="fas fa-box"></i> คลังสินค้า (Inventory)</a>
+                <a href="#" class="nav-item" data-target="expenses"><i class="fas fa-money-bill-wave"></i> ค่าใช้จ่าย (Expenses)</a>
+                <a href="#" class="nav-item" data-target="customers"><i class="fas fa-users"></i> ลูกค้า (Customers)</a>
+                <a href="#" class="nav-item" data-target="products"><i class="fas fa-star"></i> สินค้าขายดี (Products)</a>
+                <a href="#" class="nav-item" data-target="branches"><i class="fas fa-store"></i> สาขา (Branches)</a>
+                <a href="#" class="nav-item" data-target="competitors"><i class="fas fa-chess-knight"></i> คู่แข่ง (Competitors)</a>
+                <a href="#" class="nav-item" data-target="financials"><i class="fas fa-chart-area"></i> กำไร & การเงิน (Financials)</a>
+            </nav>
+            <div class="user-profile" onclick="openLogin()" style="cursor: pointer;">
+                <div class="avatar"><i class="fas fa-user-tie"></i></div>
+                <div class="user-info">
+                    <h4>Executive</h4>
+                    <p>Admin</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div>
+                    <h1>ภาพรวมผู้บริหาร (Executive Overview)</h1>
+                    <p class="subtitle">ข้อมูลอัปเดตล่าสุด: วันนี้ 12:00 น.</p>
+                </div>
+                <div class="header-actions" style="display: flex; gap: 1rem;">
+                    <button class="btn btn-primary" onclick="shareDashboard()" style="background: var(--brand-dark); border: none; transition: 0.2s;"><i class="fas fa-share-alt"></i> แชร์แดชบอร์ด</button>
+                    <button class="btn btn-primary" onclick="window.print()"><i class="fas fa-download"></i> พิมพ์ / เซฟ PDF</button>
+                </div>
+                
+                <!-- Toast Notification -->
+                <div id="toast-notification" style="position: fixed; bottom: 2rem; right: 2rem; background: #10B981; color: white; padding: 1rem 1.5rem; border-radius: var(--radius-md); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); transform: translateY(100px); opacity: 0; transition: all 0.3s ease; z-index: 9999; font-weight: 500; display: flex; align-items: center; gap: 0.75rem; pointer-events: none;">
+                    <i class="fas fa-check-circle" style="font-size: 1.25rem;"></i> <span>คัดลอกลิงก์สำหรับแชร์ลง Clipboard แล้ว!</span>
+                </div>
+                
+                <script>
+                    function shareDashboard() {
+                        const toast = document.getElementById('toast-notification');
+                        toast.style.transform = 'translateY(0)';
+                        toast.style.opacity = '1';
+                        setTimeout(() => {
+                            toast.style.transform = 'translateY(100px)';
+                            toast.style.opacity = '0';
+                        }, 3000);
+                    }
+                </script>
+            </header>
+
+            <div class="grid-container" id="dashboard-grid">
+                <!-- Widgets will be rendered here by app.js -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Deep Dive Modal -->
+    <div class="modal-overlay" id="deep-dive-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modal-title">ข้อมูลเชิงลึก</h2>
+                <button class="close-btn" id="close-modal"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body" id="modal-content">
+                <!-- Dynamic content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="login-overlay">
+        <div class="modal-body" style="max-width: 400px; text-align: center; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4);">
+            <div style="margin-bottom: 2rem;">
+                <h2 style="color: var(--brand-red); margin-bottom: 0.5rem;"><i class="fas fa-lock"></i> EUROX Admin</h2>
+                <p style="color: var(--text-secondary);">เข้าสู่ระบบเพื่อจัดการข้อมูล Dashboard</p>
+            </div>
+            <div style="text-align: left; margin-bottom: 1.5rem;">
+                <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">ชื่อผู้ใช้ (Username)</label>
+                <input type="text" placeholder="admin" style="width: 100%; padding: 0.75rem; border: 1px solid #E5E7EB; border-radius: var(--radius-sm); font-family: 'Prompt', sans-serif;">
+            </div>
+            <div style="text-align: left; margin-bottom: 2rem;">
+                <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">รหัสผ่าน (Password)</label>
+                <input type="password" placeholder="••••••••" style="width: 100%; padding: 0.75rem; border: 1px solid #E5E7EB; border-radius: var(--radius-sm); font-family: 'Prompt', sans-serif;">
+            </div>
+            <button onclick="closeLogin()" style="width: 100%; padding: 1rem; background: var(--brand-red); color: white; border: none; border-radius: var(--radius-sm); font-family: 'Prompt', sans-serif; font-weight: 600; font-size: 1rem; cursor: pointer; transition: background 0.2s;">
+                เข้าสู่ระบบ (Login)
+            </button>
+            <button onclick="closeLogin()" style="width: 100%; padding: 0.75rem; background: transparent; color: var(--text-secondary); border: none; margin-top: 1rem; cursor: pointer; font-family: 'Prompt', sans-serif; font-weight: 500;">
+                ยกเลิก (Cancel)
+            </button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js?v=10"></script>
+</body>
+</html>
